@@ -98,8 +98,8 @@ func TestStreamResumesAfterLastEventID(t *testing.T) {
 	for i, line := range lines {
 		if strings.HasPrefix(line, "data: ") && strings.Contains(line, "step 1/3") {
 			for j := i - 1; j >= 0; j-- {
-				if strings.HasPrefix(lines[j], "id: ") {
-					afterID = strings.TrimPrefix(lines[j], "id: ")
+				if after, ok := strings.CutPrefix(lines[j], "id: "); ok {
+					afterID = after
 					break
 				}
 			}
