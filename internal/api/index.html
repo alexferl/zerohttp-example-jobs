@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zerohttp jobs</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <h1>zerohttp jobs</h1>
+  <p>Simulated pipelines over Redis Streams, SSE replay, and Pub/Sub fan-out.</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>New job</h2>
+    <form id="create">
+      <label>Name
+        <input id="name" name="name" value="demo-pipeline" maxlength="80" required>
+      </label>
+      <div class="row">
+        <label>Steps
+          <input id="steps" name="steps" type="number" min="1" max="20" value="5">
+        </label>
+        <label>Fail at step
+          <input id="failAt" name="failAt" type="number" min="1" max="20" placeholder="never">
+        </label>
+      </div>
+      <button class="primary" type="submit">Start job</button>
+    </form>
+    <h2>Jobs</h2>
+    <ul class="jobs" id="jobs"><li class="empty">Loading.</li></ul>
+  </section>
+  <section class="panel">
+    <h2 id="stream-title">Event stream</h2>
+    <div class="stream-head">
+      <span id="conn">idle</span>
+      <span>Last-Event-ID: <span id="last-id">none</span></span>
+      <button id="cancel" class="danger" disabled>Cancel job</button>
+    </div>
+    <pre id="log"><span class="empty">Select or start a job to stream its log.</span></pre>
+    <div id="error"></div>
+  </section>
+</main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

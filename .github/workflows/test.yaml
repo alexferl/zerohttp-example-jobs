@@ -1,0 +1,97 @@
+name: test
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    strategy:
+      matrix:
+        go-version: [ '1.27.x' ]
+        os: [ macos-latest, ubuntu-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Fetch Repository
+        uses: actions/checkout@v7
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: ${{ matrix.go-version }}
+          check-latest: true
+
+      - name: Run Tests
+        run: go run gotest.tools/gotestsum@v1.13.0 -f testname -- ./... -race -count=1 -coverprofile=coverage.txt -covermode=atomic -shuffle=on
+
+      - name: Upload coverage
+        if: ${{ matrix.os == 'ubuntu-latest' && matrix.go-version == '1.27.x' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-go
+          path: coverage.txt
+
+  docker:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:8-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 2s
+          --health-timeout 2s
+          --health-retries 30
+    steps:
+      - name: Fetch Repository
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
+          load: true
+          tags: zerohttp-example-jobs:ci
+
+      - name: Smoke test image
+        run: |
+          cleanup() {
+            docker logs jobs-smoke 2>&1 || true
+            docker rm -f jobs-smoke >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+
+          docker run -d --name jobs-smoke --network host \
+            -e JOBS_REDIS_ADDR=127.0.0.1:6379 \
+            zerohttp-example-jobs:ci
+
+          ready=""
+          for _ in $(seq 1 30); do
+            if curl -fsS http://localhost:8080/readyz >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ -z "$ready" ]; then
+            echo "server did not become ready" >&2
+            exit 1
+          fi
+
+          job_id=$(curl -fsS -X POST http://localhost:8080/api/jobs \
+            -H 'Content-Type: application/json' \
+            -d '{"name":"smoke","steps":2}' | jq -r '.data.id')
+          test -n "$job_id"
+          curl -fsS "http://localhost:8080/api/jobs/$job_id" >/dev/null

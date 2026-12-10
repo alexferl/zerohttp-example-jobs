@@ -1,0 +1,8 @@
+*
+!go.mod
+!go.sum
+!**/*.go
+!**/*.html
+!**/*.css
+!**/*.js
+*_test.go

@@ -1,0 +1,15 @@
+# Build output
+/bin/
+/app-bin
+coverage.out
+coverage.txt
+coverage.html
+
+# Local config
+config.toml
+
+# Editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

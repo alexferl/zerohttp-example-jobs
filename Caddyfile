@@ -1,0 +1,5 @@
+:80 {
+	reverse_proxy app1:8080 app2:8080 {
+		flush_interval -1
+	}
+}

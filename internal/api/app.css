@@ -1,0 +1,148 @@
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --text: #1b1f24;
+    --muted: #5b6470;
+    --border: #d8dde5;
+    --accent: #2f6fed;
+    --ok: #1a7f4b;
+    --warn: #9a6700;
+    --bad: #b42318;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --panel: #1a1e23;
+      --text: #e6e9ee;
+      --muted: #9aa4b2;
+      --border: #2c323a;
+      --accent: #7aa2ff;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --bad: #f87171;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  main {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) 1fr;
+    gap: 16px;
+    padding: 16px 24px 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  @media (max-width: 800px) {
+    main { grid-template-columns: 1fr; padding: 16px; }
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .panel h2 {
+    margin: 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  form { padding: 12px 16px; display: grid; gap: 10px; }
+  label { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+  input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  button {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { color: var(--bad); }
+  button:disabled { opacity: .5; cursor: default; }
+  ul.jobs { list-style: none; margin: 0; padding: 0; max-height: 460px; overflow: auto; }
+  ul.jobs li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  ul.jobs li:last-child { border-bottom: 0; }
+  ul.jobs li:hover, ul.jobs li.selected { background: var(--bg); }
+  .job-name { font-weight: 600; }
+  .job-meta { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+  .badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+  .badge.queued, .badge.running { color: var(--warn); border-color: currentColor; }
+  .badge.succeeded { color: var(--ok); border-color: currentColor; }
+  .badge.failed, .badge.cancelled { color: var(--bad); border-color: currentColor; }
+  .stream-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  #conn { font-family: var(--mono); }
+  #conn.live { color: var(--ok); }
+  #conn.retry { color: var(--warn); }
+  #log {
+    margin: 0;
+    padding: 14px 16px;
+    min-height: 420px;
+    max-height: 560px;
+    overflow: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: var(--bg);
+  }
+  .line { display: block; }
+  .line .t { color: var(--muted); }
+  .line.error { color: var(--bad); }
+  .line.status { color: var(--accent); }
+  .empty { color: var(--muted); font-style: italic; }
+  #error { padding: 0 16px 12px; color: var(--bad); font-size: 13px; }
