@@ -1,14 +1,14 @@
-module github.com/alexferl/zerohttp-example-jobs
+module go.zerohttp.dev/example-jobs
 
 go 1.27.0
 
 require (
-	github.com/alexferl/zerohttp v1.9.1
-	github.com/alexferl/zerohttp-contrib/config v1.2.0
-	github.com/alexferl/zerohttp-contrib/middleware/tracer/otel v0.1.0
-	github.com/alexferl/zerohttp-contrib/sse/redis v0.1.0
 	github.com/alicebob/miniredis/v2 v2.41.0
 	github.com/redis/go-redis/v9 v9.24.1
+	go.zerohttp.dev/config/v2 v2.0.0
+	go.zerohttp.dev/contrib/middleware/tracer/otel/v2 v2.0.0
+	go.zerohttp.dev/contrib/sse/redis/v2 v2.0.0
+	go.zerohttp.dev/zerohttp/v2 v2.0.0
 )
 
 require (

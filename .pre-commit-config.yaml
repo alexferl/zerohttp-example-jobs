@@ -23,7 +23,8 @@ repos:
     rev: v1.0.0-rc.4
     hooks:
       - id: go-build-repo-mod
-      - id: go-mod-tidy-repo
+      # go-mod-tidy-repo cannot resolve the unreleased v2 modules from the
+      # workspace, so tidy stays a manual make target.
       - id: go-test-repo-mod
         args: ["-race", "-count=1", "-shuffle=on"]
       - id: go-vet-repo-mod

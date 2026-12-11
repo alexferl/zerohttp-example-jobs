@@ -1,8 +1,8 @@
 # zerohttp-example-jobs
 
-[![CI](https://github.com/alexferl/zerohttp-example-jobs/actions/workflows/test.yaml/badge.svg)](https://github.com/alexferl/zerohttp-example-jobs/actions/workflows/test.yaml)
+[![CI](https://github.com/zerohttp-dev/example-jobs/actions/workflows/test.yaml/badge.svg)](https://github.com/zerohttp-dev/example-jobs/actions/workflows/test.yaml)
 
-A simulated pipeline runner built with [zerohttp](https://github.com/alexferl/zerohttp). It demonstrates [`sse/redis`](https://github.com/alexferl/zerohttp-contrib/tree/master/sse/redis): Redis Streams as the job event log, SSE replay after `Last-Event-ID`, and Pub/Sub fan-out across replicas.
+A simulated pipeline runner built with [zerohttp](https://github.com/zerohttp-dev/zerohttp). It demonstrates the [`sse/redis`](https://github.com/zerohttp-dev/contrib) module: Redis Streams as the job event log, SSE replay after `Last-Event-ID`, and Pub/Sub fan-out across replicas.
 
 ## What it shows
 
@@ -13,11 +13,15 @@ A simulated pipeline runner built with [zerohttp](https://github.com/alexferl/ze
 - Job state and cancellation flags live in Redis, so every replica lists and cancels the same jobs.
 - The application metrics registry is shared with the broadcaster, exposing per-instance connections, replay buffer bytes, overflow counters, and publish counters.
 
+While zerohttp v2 is unreleased, clone `zerohttp`, `config`, and `contrib` next
+to this repository and run `make workspace` before the Go targets. Set
+`ZEROHTTP_DIR`, `CONFIG_DIR`, and `CONTRIB_DIR` to use different locations.
+
 ## Quick start
 
 ```shell
-git clone https://github.com/alexferl/zerohttp-example-jobs.git
-cd zerohttp-example-jobs
+git clone https://github.com/zerohttp-dev/example-jobs.git
+cd example-jobs
 make stack
 ```
 
@@ -75,6 +79,16 @@ Caddy proxies to `app1:8080` and `app2:8080` with `flush_interval -1`, so it for
 `make stack-down` stops the containers. Redis has no volume, so job state and event history are discarded when the stack is removed.
 
 To skip the container image and run the app directly on your machine, use `make ui`. It starts Redis in Docker and runs the server with `go run` on <http://localhost:8080>.
+
+While zerohttp v2 is unreleased, the compose build needs the local checkouts
+inside the build context. Clone `zerohttp`, `config`, and `contrib` into
+`.deps/` (`.deps/zerohttp`, `.deps/config`, `.deps/contrib`), then generate the
+workspace with relative paths before starting the stack:
+
+```shell
+make workspace ZEROHTTP_DIR=./.deps/zerohttp CONFIG_DIR=./.deps/config CONTRIB_DIR=./.deps/contrib
+make stack
+```
 
 ## Proving fan-out
 

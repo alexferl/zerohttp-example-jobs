@@ -1,6 +1,10 @@
 *
 !go.mod
 !go.sum
+!go.work
+!go.work.sum
+!.deps/
+!.deps/**
 !**/*.go
 !**/*.html
 !**/*.css

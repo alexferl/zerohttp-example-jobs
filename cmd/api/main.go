@@ -10,8 +10,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/alexferl/zerohttp-example-jobs/internal/api"
-	"github.com/alexferl/zerohttp-example-jobs/internal/config"
+	"go.zerohttp.dev/example-jobs/internal/api"
+	"go.zerohttp.dev/example-jobs/internal/config"
 )
 
 const shutdownTimeout = 10 * time.Second

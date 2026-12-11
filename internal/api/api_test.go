@@ -10,12 +10,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alexferl/zerohttp/zhtest"
+	"go.zerohttp.dev/zerohttp/v2/zhtest"
 
-	"github.com/alexferl/zerohttp-example-jobs/internal/api"
-	"github.com/alexferl/zerohttp-example-jobs/internal/config"
-	"github.com/alexferl/zerohttp-example-jobs/internal/jobs"
-	"github.com/alexferl/zerohttp-example-jobs/internal/store"
+	"go.zerohttp.dev/example-jobs/internal/api"
+	"go.zerohttp.dev/example-jobs/internal/config"
+	"go.zerohttp.dev/example-jobs/internal/jobs"
+	"go.zerohttp.dev/example-jobs/internal/store"
 )
 
 // fakeJobs is an in-memory api.Jobs for handler tests.
