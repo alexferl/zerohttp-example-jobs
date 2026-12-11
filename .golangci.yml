@@ -78,9 +78,9 @@ formatters:
     - goimports
   settings:
     gofumpt:
-      module-path: github.com/alexferl/zerohttp-starter
+      module-path: go.zerohttp.dev/example-jobs
     goimports:
       local-prefixes:
-        - github.com/alexferl/zerohttp-starter
+        - go.zerohttp.dev/example-jobs
   exclusions:
     generated: lax

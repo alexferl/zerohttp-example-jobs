@@ -5,11 +5,11 @@ import (
 	"errors"
 	"net/http"
 
-	zh "github.com/alexferl/zerohttp"
-	"github.com/alexferl/zerohttp/openapi"
+	zh "go.zerohttp.dev/zerohttp/v2"
+	"go.zerohttp.dev/zerohttp/v2/openapi"
 
-	"github.com/alexferl/zerohttp-example-jobs/internal/jobs"
-	"github.com/alexferl/zerohttp-example-jobs/internal/store"
+	"go.zerohttp.dev/example-jobs/internal/jobs"
+	"go.zerohttp.dev/example-jobs/internal/store"
 )
 
 // Jobs is the job service the handlers depend on. It is an interface so tests

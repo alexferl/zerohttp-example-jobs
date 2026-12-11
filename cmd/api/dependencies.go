@@ -5,12 +5,12 @@ import (
 	"errors"
 	"log"
 
-	zctracer "github.com/alexferl/zerohttp-contrib/middleware/tracer/otel"
-	"github.com/alexferl/zerohttp/metrics"
+	zctracer "go.zerohttp.dev/contrib/middleware/tracer/otel/v2"
+	"go.zerohttp.dev/zerohttp/v2/metrics"
 
-	"github.com/alexferl/zerohttp-example-jobs/internal/api"
-	"github.com/alexferl/zerohttp-example-jobs/internal/config"
-	"github.com/alexferl/zerohttp-example-jobs/internal/jobs"
+	"go.zerohttp.dev/example-jobs/internal/api"
+	"go.zerohttp.dev/example-jobs/internal/config"
+	"go.zerohttp.dev/example-jobs/internal/jobs"
 )
 
 // newDependencies wires Redis, the jobs service, the shared metrics registry,

@@ -10,7 +10,7 @@ import (
 	"github.com/alicebob/miniredis/v2"
 	"github.com/redis/go-redis/v9"
 
-	"github.com/alexferl/zerohttp-example-jobs/internal/store"
+	"go.zerohttp.dev/example-jobs/internal/store"
 )
 
 func newTestService(t *testing.T, stepDelay time.Duration) *Service {

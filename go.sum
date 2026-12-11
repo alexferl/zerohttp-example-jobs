@@ -1,11 +1,3 @@
-github.com/alexferl/zerohttp v1.9.1 h1:/89DOHIxV2sK+SFZzv+McxjVbUcVfjuGrov9xEbsE7M=
-github.com/alexferl/zerohttp v1.9.1/go.mod h1:6vuBFYrLVjQ9ESdY9zc5qq0anzMKd2kFV3eo8mD4ZOY=
-github.com/alexferl/zerohttp-contrib/config v1.2.0 h1:ryF0IHh/lTCpdkWks2La4GwunNgfcY453RnBsDC2ajI=
-github.com/alexferl/zerohttp-contrib/config v1.2.0/go.mod h1:qRfSdHAca46RjrpP0j6gF/nu9UFGoPmryEDa/lsH5xk=
-github.com/alexferl/zerohttp-contrib/middleware/tracer/otel v0.1.0 h1:r4T7LhtsF51cSdJR9dLHEBJ4S6DQHiSMkJO0jqYwKfM=
-github.com/alexferl/zerohttp-contrib/middleware/tracer/otel v0.1.0/go.mod h1:NXCIFV3Jh5ewj8pSrDP9CYR1ys46wEl6YnLIPHqd6Mk=
-github.com/alexferl/zerohttp-contrib/sse/redis v0.1.0 h1:MFFWmgajJS9NEKOiCBhHnQQ+VVC2tfPLb4guJPrmFao=
-github.com/alexferl/zerohttp-contrib/sse/redis v0.1.0/go.mod h1:xu2NcmSEMeCRiSkHlIdRMQfsRVFEgGb6eLo+ZgecHUM=
 github.com/alicebob/miniredis/v2 v2.41.0 h1:LnpAh9DPc7EVkpykUnub2L+yPnZF1INHaNvdCMJSmqI=
 github.com/alicebob/miniredis/v2 v2.41.0/go.mod h1:TcL7YfarKPGDAthEtl5NBeHZfeUQj6OXMm/+iu5cLMM=
 github.com/bsm/ginkgo/v2 v2.12.0 h1:Ny8MWAHyOepLGlLKYmXG4IEkioBysk6GpaRTLC8zwWs=

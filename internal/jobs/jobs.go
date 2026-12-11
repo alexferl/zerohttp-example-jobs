@@ -11,13 +11,14 @@ import (
 	"sync"
 	"time"
 
-	redissse "github.com/alexferl/zerohttp-contrib/sse/redis"
-	"github.com/alexferl/zerohttp/httpx"
-	"github.com/alexferl/zerohttp/metrics"
-	zsse "github.com/alexferl/zerohttp/sse"
+	redissse "go.zerohttp.dev/contrib/sse/redis/v2"
+	"go.zerohttp.dev/zerohttp/v2/httpx"
+	"go.zerohttp.dev/zerohttp/v2/metrics"
+	zsse "go.zerohttp.dev/zerohttp/v2/sse"
 
-	"github.com/alexferl/zerohttp-example-jobs/internal/store"
 	"github.com/redis/go-redis/v9"
+
+	"go.zerohttp.dev/example-jobs/internal/store"
 )
 
 // ErrFinished is returned when a job is already in a terminal state.
