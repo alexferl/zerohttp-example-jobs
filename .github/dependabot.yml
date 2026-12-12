@@ -6,9 +6,9 @@ updates:
     schedule:
       interval: weekly
     groups:
-      go-modules:
+      zerohttp:
         patterns:
-          - '*'
+          - "go.zerohttp.dev/**"
 
   - package-ecosystem: github-actions
     directory: /

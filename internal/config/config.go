@@ -61,6 +61,13 @@ type TracerConfig struct {
 type PprofConfig struct {
 	// Enabled exposes the Go runtime profiling endpoints under /debug/pprof.
 	Enabled bool `mapstructure:"enabled" flag:"pprof-enabled" usage:"expose /debug/pprof"`
+
+	// Username is the basic auth username for the profiling endpoints.
+	Username string `mapstructure:"username" flag:"pprof-username" usage:"pprof basic auth username"`
+
+	// Password is the basic auth password for the profiling endpoints. The
+	// auto-generated password is never logged, so set this to access pprof.
+	Password string `mapstructure:"password" flag:"pprof-password" usage:"pprof basic auth password"`
 }
 
 // RedisConfig holds connectivity and Pub/Sub naming for Redis.

@@ -49,7 +49,7 @@ func main() {
 	}
 
 	startErr := make(chan error, 1)
-	go func() { startErr <- app.Start() }()
+	go func() { startErr <- app.Start(context.Background()) }()
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 

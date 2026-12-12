@@ -9,7 +9,6 @@ import (
 
 	zh "go.zerohttp.dev/zerohttp/v2"
 	"go.zerohttp.dev/zerohttp/v2/healthcheck"
-	"go.zerohttp.dev/zerohttp/v2/log"
 	"go.zerohttp.dev/zerohttp/v2/metrics"
 	"go.zerohttp.dev/zerohttp/v2/middleware/compress"
 	"go.zerohttp.dev/zerohttp/v2/middleware/requestbodysize"
@@ -47,7 +46,7 @@ func New(cfg config.Config, opts Options) (*zh.Server, error) {
 	}
 
 	appCfg := zh.Config{
-		Addr: cfg.Server.Addr,
+		HTTP: zh.HTTPConfig{Addr: cfg.Server.Addr},
 		Metrics: metrics.Config{
 			Enabled:       new(cfg.Metrics.Enabled),
 			Registry:      opts.MetricsRegistry,
@@ -67,7 +66,7 @@ func New(cfg config.Config, opts Options) (*zh.Server, error) {
 	}
 	// Cap request bodies before they reach a handler. JSON payloads in this
 	// API are small; 1 MiB is the middleware default.
-	app.Use(requestbodysize.New(requestbodysize.DefaultConfig))
+	app.Use(requestbodysize.New(requestbodysize.DefaultConfig()))
 
 	h := &Handler{Jobs: opts.Jobs}
 	h.RegisterRoutes(app)
@@ -86,15 +85,27 @@ func New(cfg config.Config, opts Options) (*zh.Server, error) {
 		},
 	})
 
-	// Optional runtime profiling. pprof's basic auth is on by default, and its
-	// generated password is only available here, so log it.
+	// Optional runtime profiling. pprof's basic auth is on by default. The
+	// auto-generated password is never logged; set pprof.username and
+	// pprof.password to choose your own credentials.
 	if cfg.Pprof.Enabled {
-		pp := pprof.New(app, pprof.Config{})
-		app.Logger().Info("pprof profiling enabled",
-			log.F("endpoint", "/debug/pprof"),
-			log.F("username", pp.Auth.Username),
-			log.F("password", pp.Auth.Password),
-		)
+		pprofCfg := pprof.Config{}
+		if cfg.Pprof.Username != "" || cfg.Pprof.Password != "" {
+			pprofCfg.Auth = &pprof.AuthConfig{
+				Username: cfg.Pprof.Username,
+				Password: cfg.Pprof.Password,
+			}
+		}
+		pp := pprof.New(app, pprofCfg)
+		switch {
+		case pp.Auth == nil:
+			app.Logger().Info("pprof enabled without authentication")
+		case cfg.Pprof.Password == "":
+			app.Logger().Info("pprof enabled with an auto-generated password; set pprof.password to control it",
+				"username", pp.Auth.Username)
+		default:
+			app.Logger().Info("pprof enabled", "username", pp.Auth.Username)
+		}
 	}
 
 	doc, err := openapi.Collect(app, openapi.Config{
