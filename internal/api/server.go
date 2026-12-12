@@ -85,15 +85,27 @@ func New(cfg config.Config, opts Options) (*zh.Server, error) {
 		},
 	})
 
-	// Optional runtime profiling. pprof's basic auth is on by default, and its
-	// generated password is only available here, so log it.
+	// Optional runtime profiling. pprof's basic auth is on by default. The
+	// auto-generated password is never logged; set pprof.username and
+	// pprof.password to choose your own credentials.
 	if cfg.Pprof.Enabled {
-		pp := pprof.New(app, pprof.Config{})
-		app.Logger().Info("pprof profiling enabled",
-			"endpoint", "/debug/pprof",
-			"username", pp.Auth.Username,
-			"password", pp.Auth.Password,
-		)
+		pprofCfg := pprof.Config{}
+		if cfg.Pprof.Username != "" || cfg.Pprof.Password != "" {
+			pprofCfg.Auth = &pprof.AuthConfig{
+				Username: cfg.Pprof.Username,
+				Password: cfg.Pprof.Password,
+			}
+		}
+		pp := pprof.New(app, pprofCfg)
+		switch {
+		case pp.Auth == nil:
+			app.Logger().Info("pprof enabled without authentication")
+		case cfg.Pprof.Password == "":
+			app.Logger().Info("pprof enabled with an auto-generated password; set pprof.password to control it",
+				"username", pp.Auth.Username)
+		default:
+			app.Logger().Info("pprof enabled", "username", pp.Auth.Username)
+		}
 	}
 
 	doc, err := openapi.Collect(app, openapi.Config{
