@@ -21,6 +21,34 @@ jobs:
           go-version: '1.27.x'
           check-latest: true
 
+      - name: Verify tag matches module path
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          module=$(awk '$1 == "module" { print $2; exit }' go.mod)
+          if [[ -z "$module" ]]; then
+            echo "::error::go.mod has no module directive"
+            exit 1
+          fi
+
+          if [[ ! "$TAG" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::unsupported tag format: $TAG"
+            exit 1
+          fi
+          tag_major="${BASH_REMATCH[1]}"
+
+          if [[ "$module" =~ /v([0-9]+)$ ]]; then
+            module_major="${BASH_REMATCH[1]}"
+            if [[ "$tag_major" != "$module_major" ]]; then
+              echo "::error::tag $TAG has major v$tag_major, but module $module requires v$module_major"
+              exit 1
+            fi
+          elif [[ "$tag_major" != "0" && "$tag_major" != "1" ]]; then
+            echo "::error::tag $TAG has major v$tag_major, but module $module has no /vN suffix"
+            exit 1
+          fi
+
       - name: Set up workspace
         uses: ./.github/actions/setup-workspace
 

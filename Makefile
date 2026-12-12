@@ -6,7 +6,7 @@ GOTESTSUM := go run gotest.tools/gotestsum@v1.13.0 -f testname -- ./... -race -c
 TESTFLAGS := -shuffle=on
 COVERFLAGS := -covermode=atomic
 GOLANGCI_LINT := go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
-GOVULNCHECK := go run golang.org/x/vuln/cmd/govulncheck@latest
+GOVULNCHECK := go run golang.org/x/vuln/cmd/govulncheck@v1.11.0
 
 # Local checkouts used to build against the unreleased v2 modules.
 ZEROHTTP_DIR ?= ../zerohttp
@@ -55,6 +55,8 @@ help:
 	@echo "make docker-run"
 	@echo "	run docker image"
 
+# Temporary scaffolding for unreleased v2 modules. Remove the workspace
+# target and local checkouts once the modules resolve from the module proxy.
 workspace:
 	rm -f go.work go.work.sum
 	go work init
